@@ -175,7 +175,7 @@ def main():
     #sample input payload
     input_payload = {
     "incident_id": "INC-1001",
-    "description": "API ",
+    "description": "API requests are failing with HTTP 504 errors",
     "severity": "HIGH",
     "component_hint": "deployment",
     }
@@ -185,14 +185,14 @@ def main():
 
     print("Validated input:\n", validated_input)
 
-    #invoke graph - 1st time graph invokation
+    #invoke graph - 1st graph call
     response = graph.invoke(
          input=validated_input
     )
 
     print("Graph response:",response)
 
-    #inspect execution - 2nd time graph invokaction just to see updates using stream
+    ##inspect execution - 2nd time graph invokaction just to see updates using stream
     for chunk in graph.stream(validated_input, stream_mode="updates"):
         print(chunk)
 
